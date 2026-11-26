@@ -21,6 +21,9 @@ import { PrizeTakeover } from './components/PrizeTakeover';
 const IS_REMOTE = new URLSearchParams(window.location.search).has('remote');
 // Kiosk/cast display mode — hides operator panel for clean Chromecast casting
 const IS_KIOSK = new URLSearchParams(window.location.search).has('kiosk');
+// Showcase/recording mode — hides "Demo" badge and seeds plausible aggregate stats so case-study captures don't reveal empty state
+const IS_SHOWCASE = new URLSearchParams(window.location.search).has('showcase');
+const SHOWCASE_STATS = { totalSessions: 24, avgPeakHR: 118, avgAvgHR: 92, highestHR: 147, avgSessionDuration: 95 };
 
 // Initialise Firebase sync (no-op if env vars not set)
 initRemoteSync();
@@ -515,6 +518,8 @@ export default function App() {
   );
 
   // Fade-out → swap text → fade-in to prevent snap-flickering at zone boundaries
+  const displayStats = IS_SHOWCASE ? SHOWCASE_STATS : aggregatedStats;
+
   const [displayedPun, setDisplayedPun] = useState(zonePun);
   const [punVisible, setPunVisible] = useState(true);
   useEffect(() => {
@@ -559,6 +564,7 @@ export default function App() {
         onLogoClick={IS_KIOSK ? undefined : isMobile ? () => setPanelOpen((v) => !v) : undefined}
         onStatusClick={IS_KIOSK ? undefined : () => setPanelOpen((v) => !v)}
         isMobile={isMobile}
+        forceLiveLabel={IS_SHOWCASE}
       />
 
       <main
@@ -644,7 +650,7 @@ export default function App() {
               />
             </div>
             <div style={{ gridColumn: 2, gridRow: 3 }}>
-              <SessionSummary stats={aggregatedStats} />
+              <SessionSummary stats={displayStats} />
             </div>
           </div>
         ) : sessionState === 'completed' ? (
@@ -819,7 +825,7 @@ export default function App() {
                 {IDLE_PUNS[idlePunIndex]}
               </div>
             </div>
-            {!isMobile && <SessionSummary stats={aggregatedStats} />}
+            {!isMobile && <SessionSummary stats={displayStats} />}
           </div>
         )}
         </div>

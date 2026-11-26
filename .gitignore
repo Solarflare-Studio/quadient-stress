@@ -39,3 +39,6 @@ deliverables/screenshots/
 # Claude Code session files
 .claude/
 .env*.local
+
+# Case-study capture output: kept on Drive
+case-study-clips/

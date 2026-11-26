@@ -8,10 +8,11 @@ interface HeaderProps {
   onLogoClick?: () => void;
   onStatusClick?: () => void;
   isMobile?: boolean;
+  forceLiveLabel?: boolean;
 }
 
-export function Header({ connectionState, batteryLevel, dataSource, onLogoDoubleClick, onLogoClick, onStatusClick, isMobile }: HeaderProps) {
-  const isDemo = dataSource === 'dummy' || dataSource === undefined;
+export function Header({ connectionState, batteryLevel, dataSource, onLogoDoubleClick, onLogoClick, onStatusClick, isMobile, forceLiveLabel }: HeaderProps) {
+  const isDemo = !forceLiveLabel && (dataSource === 'dummy' || dataSource === undefined);
 
   const statusColors: Record<ConnectionState, string> = {
     connected: '#05B9F0',

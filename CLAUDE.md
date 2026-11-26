@@ -3,7 +3,7 @@
 Live biometric display dashboard for Quadient event activation.
 
 **Type:** Client — Quadient  
-**Repo:** https://github.com/johnsolarflare/quadient-stress
+**Repo:** https://github.com/jmart1885/quadient-stress
 
 ---
 

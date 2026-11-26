@@ -24,27 +24,27 @@ Two remotes are configured. Keep both in sync.
 | Remote name | Repository | Role |
 |---|---|---|
 | `origin` | https://github.com/Solarflare-Studio/quadient-stress-dashboard | Studio org repo — canonical source of truth |
-| `johnsolarflare` | https://github.com/johnsolarflare/quadient-stress | Personal account repo — used by Claude Code (cloud) when creating branches and PRs |
+| `jmart1885` | https://github.com/jmart1885/quadient-stress | Personal account repo — used by Claude Code (cloud) when creating branches and PRs |
 
 ```bash
 # Push to both to keep in sync
 git push origin main
-git push johnsolarflare main
+git push jmart1885 main
 ```
 
 ### Why two repos?
 
-Vercel is connected to `johnsolarflare/quadient-stress` via GitHub webhook — pushing to `johnsolarflare/main` triggers an automatic production deploy within ~30 seconds. The `Solarflare-Studio` org repo has no Vercel connection (org-level GitHub App installation would be required to add it).
+Vercel is connected to `jmart1885/quadient-stress` via GitHub webhook — pushing to `jmart1885/main` triggers an automatic production deploy within ~30 seconds. The `Solarflare-Studio` org repo has no Vercel connection (org-level GitHub App installation would be required to add it).
 
-The `johnsolarflare` repo also exists because Claude Code (cloud / claude.ai) operates under the `johnsolarflare` personal GitHub account when creating branches and PRs (e.g. the Chromecast kiosk PR).
+The `jmart1885` repo also exists because Claude Code (cloud / claude.ai) operates under the `jmart1885` personal GitHub account when creating branches and PRs (e.g. the Chromecast kiosk PR).
 
-**Push to both to keep in sync; auto-deploy fires from `johnsolarflare`.**
+**Push to both to keep in sync; auto-deploy fires from `jmart1885`.**
 
 ---
 
 ## Deployment
 
-Hosted on **Vercel** under the `john-2408s-projects` personal account. **Auto-deploy is active** — pushing to `johnsolarflare/main` triggers a production deploy automatically via GitHub webhook (~30s).
+Hosted on **Vercel** under the `john-2408s-projects` personal account. **Auto-deploy is active** — pushing to `jmart1885/main` triggers a production deploy automatically via GitHub webhook (~30s).
 
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
