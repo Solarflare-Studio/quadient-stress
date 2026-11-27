@@ -137,7 +137,7 @@ rawBPM (from BLE/dummy)
 
 ---
 
-## Open Issues (as of 2026-04-10)
+## Open Issues (as of 2026-11-27)
 
 ### 🔴 Needs action (manual Vercel config)
 
@@ -156,6 +156,15 @@ rawBPM (from BLE/dummy)
 
 - **[ISSUE-3] Remote +/− buttons**  
   Restored (`cf32b95`). Visible only during active session. Confirm they appear after Start Session.
+
+### ⚪ Parked (John, 2026-11-27: not important)
+
+- **[ISSUE-5] `staging-2` alias not re-pointed after `0e888ec`**  
+  The Vercel CLI on John's Mac is signed in to an account that cannot see `john-2408s-projects` (and the `VERCEL_TOKEN` env var is stale), so the alias step could not be run. `quadient-stress-staging-2.vercel.app` still serves the build before `0e888ec`. Same app code, so nothing is visibly different. Re-point it the next time staging-2 is actually used: sign in with `vercel login`, then run the alias step above.
+
+### ✅ Resolved (2026-11-27)
+
+- **[ISSUE-4] Node pin `20.x` retired by Vercel** → pin moved to `26.x` on all three branches as a cherry-pick of the same two-line change, not a merge: `staging-2` `0e888ec`, `staging` `124092a`, `main` `756518f`. Each built locally under Node 26 first; all three Vercel deployments succeeded and production returns 200. Local installs may need `PUPPETEER_SKIP_DOWNLOAD=1` if the puppeteer browser cache on the Mac is broken.
 
 ### ✅ Resolved (2026-04-10)
 
