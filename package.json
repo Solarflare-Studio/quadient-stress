@@ -17,7 +17,7 @@
     "react-dom": "^19.2.4"
   },
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   },
   "devDependencies": {
     "@anthropic-ai/claude-code": "^2.1.80",
